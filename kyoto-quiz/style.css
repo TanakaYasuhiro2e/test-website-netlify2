@@ -1,0 +1,293 @@
+@charset "UTF-8";
+/* HTML側でlinkタグにより読み込み済み */
+/* @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap'); */
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #343a40;
+}
+
+#quiz-container {
+    width: 80%;
+    max-width: 600px;
+    padding: 30px;
+    text-align: center;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid #00205B;
+    margin: auto;
+    /* 追加: 紙吹雪の親要素として設定 */
+    position: relative;
+    overflow: hidden; /* 紙吹雪が枠外に出ないようにする */
+}
+
+h1 {
+    font-size: 2.2em;
+    color: #00205B;
+    margin-bottom: 5px; /* サブタイトルとの間に少し余白を設ける */
+    margin-top: 0;
+    padding-bottom: 0;
+    border-bottom: none; /* ここでボーダーを削除 */
+}
+
+.subtitle {
+    font-size: 1.1em;
+    color: #00205B;
+    margin-top: 0;
+    margin-bottom: 10px; /* ボーダーラインとの間に余白を設ける */
+}
+    
+/* 新しいボーダーラインのスタイル */
+.title-border {
+    border: none;
+    height: 2px;
+    background-color: #e9ecef;
+    margin: 0 auto 20px auto;
+}
+
+h2 {
+    font-size: 1.8em;
+    color: #00205B;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+    
+label {
+    font-size: 1em;
+    color: #00205B;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+select, button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: bold;
+}
+    
+select {
+    border: 2px solid #00205B;
+    background-color: #ffffff;
+    color: #00205B;
+    appearance: none;
+    padding-right: 40px;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2300205B%22%20d%3D%22M287%20165.7l-131.4%20131.4c-4.1%204.1-9.2%206.2-14.3%206.2s-10.2-2.1-14.3-6.2L5.4%20165.7c-8.2-8.2-8.2-21.5%200-29.7s21.5-8.2%2029.7%200l116.5%20116.5%20116.5-116.5c8.2-8.2%2021.5-8.2%2029.7%200s8.2%2021.5%200%2029.7z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+}
+    
+button {
+    background-color: #00205B;
+    color: #ffffff;
+    box-shadow: 0 4px 0 0 #001a47;
+}
+
+button:hover {
+    background-color: #001a47;
+    transform: translateY(-2px);
+}
+
+.restart-button {
+    background-color: #ced4da;
+    color: #343a40;
+    box-shadow: 0 4px 0 0 #adb5bd;
+}
+
+.restart-button:hover {
+    background-color: #ced4da;
+    transform: translateY(-2px);
+}
+
+#choices-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+    
+.choice-button {
+    width: 100%;
+    max-width: 250px;
+    color: #343a40;
+    background-color: #e9ecef;
+    border: 2px solid #ced4da;
+    box-shadow: 0 4px 0 0 #adb5bd;
+    white-space: normal;
+}
+
+.choice-button:hover {
+    background-color: #ced4da;
+    transform: translateY(-2px);
+}
+
+.correct-choice {
+    background-color: #00205B;
+    color: #ffffff;
+}
+
+.wrong-choice {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.link-style {
+    color: #00205B;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 1.0em;
+    transition: color 0.3s ease;
+}
+
+.link-style:hover {
+    color: #001a47;
+    text-decoration: underline;
+}
+    
+/* 「戻る」ボタンのスタイルを修正 */
+.back-button {
+    display: block;
+    margin: 20px auto;
+}
+    
+/* 回答履歴の表のスタイル */
+#answer-history-container {
+    margin-top: 30px;
+    text-align: left;
+    border-top: 2px solid #e9ecef;
+    padding-top: 20px;
+}
+    
+.answer-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+    
+.answer-history-table th, .answer-history-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #dee2e6;
+    text-align: left;
+    vertical-align: top;
+}
+    
+.answer-history-table th {
+    background-color: #e9ecef;
+    color: #495057;
+}
+    
+.answer-history-table tr.correct {
+    background-color: #e6f1ff; /* 薄い青 */
+}
+    
+.answer-history-table tr.incorrect {
+    background-color: #f8e6e8; /* 薄い赤 */
+}
+
+.explanation-image {
+    display: block;
+    margin: 10px auto;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+    
+.hidden {
+    display: none;
+}
+
+/* KUizの波打ちアニメーションのスタイル */
+.wave-text {
+    display: flex; /* 各文字を横並びにするためにFlexboxを使用 */
+    place-content: center;
+}
+
+.wave-text span {
+    display: inline-block; /* アニメーションのためにインラインブロック要素にする */
+    animation: wave 1.5s infinite ease-in-out; /* waveアニメーションを適用 */
+}
+
+/* 各文字に異なるアニメーション遅延を設定 */
+.wave-text span:nth-child(1) { animation-delay: 0s; } /* K */
+.wave-text span:nth-child(2) { animation-delay: 0.15s; } /* U */
+.wave-text span:nth-child(3) { animation-delay: 0.3s; } /* i */
+.wave-text span:nth-child(4) { animation-delay: 0.45s; } /* z */
+
+/* 波打ちアニメーションの定義 */
+@keyframes wave {
+    0%, 100% {
+        transform: translateY(0); /* 元の位置 */
+    }
+    50% {
+        transform: translateY(-0.5em); /* 上に少し移動 */
+    }
+}
+    
+
+@media (max-width: 480px) {
+    body {
+        padding: 0px 10px;
+    }
+    #quiz-container {
+        padding: 0px 20px 10px 20px;
+        border-radius: 10px;
+    }
+    h1 {
+        font-size: 1.8em;
+        /*margin-bottom: 15px;*/
+    }
+    h2 {
+        font-size: 1.3em;
+        margin-top: 20px;
+        margin-bottom: 15px;
+    }
+    p, label {
+        font-size: 1em;
+        margin-bottom: 15px;
+    }
+    select, button {
+        padding: 12px 18px;
+        font-size: 1em;
+        border-radius: 8px;
+        margin: 8px;
+    }
+    #choices-container {
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+    .choice-button {
+        padding: 12px;
+    }
+    .answer-history-table th, .answer-history-table td {
+        font-size: 0.8em;
+        padding: 8px 4px;
+    }
+    /* KUizの波打ちアニメーションのスタイル */
+    .wave-text {
+        display: flex; /* 各文字を横並びにするためにFlexboxを使用 */
+        place-content: center;
+        margin-top: 30px;
+    }
+}
